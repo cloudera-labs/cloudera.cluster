@@ -17,7 +17,7 @@
     body: "{{ lookup('template', 'solr_plugin.json' ) }}"
     body_format: json
     status_code: 200
-    validate_certs: false
+    validate_certs: "{{ solr_ranger_plugin_validate_certs | default(true) }}"
     force_basic_auth: true
   no_log: true
   failed_when:
