@@ -14,10 +14,10 @@
     user: "{{ ranger_user }}"
     password: "{{ ranger_password }}"
     return_content: true
-    body: "{{ lookup('template', '{{ item.src }}' ) }}"
+    body: "{{ lookup('template', item.src) }}"
     body_format: json
     status_code: 200
-    validate_certs: false
+    validate_certs: "{{ ranger_pvc_policies_validate_certs | default(true) }}"
     force_basic_auth: true
   no_log: true
   with_filetree: "{{ role_path }}/policies"
