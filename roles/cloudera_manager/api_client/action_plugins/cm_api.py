@@ -30,7 +30,7 @@ class ActionModule(ActionBase):
             api_endpoint = "/" + api_endpoint
         return api_base + api_endpoint
 
-    def build_args(self, task_vars, additional_args=dict()):
+    def build_args(self, task_vars, additional_args=None):
         args = dict(
             body_format="json",
             force_basic_auth=True,
@@ -39,7 +39,8 @@ class ActionModule(ActionBase):
             return_content=True,
             validate_certs=task_vars["cloudera_manager_tls_validate_certs"],
         )
-        args.update(additional_args)
+        if additional_args:
+            args.update(additional_args)
         return args
 
     def get_api_base_url(self, task_vars):
