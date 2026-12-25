@@ -50,4 +50,4 @@
     endpoint: /cm/service/commands/restart
     method: POST
   register: api_cm_service_start
-  failed_when: "not api_cm_service_start.json['success'] or 'startTime' not in api_cm_service_start.content"
+  failed_when: "not ((api_cm_service_start.json | default({})).get('success', false)) or 'startTime' not in (api_cm_service_start.content | default(''))"

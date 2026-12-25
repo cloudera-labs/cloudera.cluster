@@ -27,12 +27,12 @@
 
 - fail:
     msg: This playbook requires Cloudera Manager 7.1+
-  when: response.json.version is version('7.1', '<')
+  when: ((response.json | default({})).version | default('0.0')) is version('7.1', '<')
 
 - name: Patch Cloudera Manager older than 7.3
   include_tasks:
     file: patch_old_cm.yml
-  when: response.json.version is version('7.3.0', '<')
+  when: ((response.json | default({})).version | default('0.0')) is version('7.3.0', '<')
 
 - name: Check if password or key is used to connect to machines
   set_fact:

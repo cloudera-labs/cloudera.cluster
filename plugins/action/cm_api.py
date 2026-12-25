@@ -108,7 +108,7 @@ class ActionModule(ActionBase):
         )
 
         # Add request body if necessary
-        if "body" in self._task.args:
+        if self._task.args.get("body") is not None:
             uri_module_args.update(body=self._task.args["body"])
 
         # Send request to CM API

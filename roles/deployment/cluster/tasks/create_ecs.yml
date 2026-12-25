@@ -30,7 +30,7 @@
     method: POST
     body: "{{ lookup('template', 'cluster_template/ecs/clusters.j2', convert_data=False) }}"
   register: cluster_creation_result
-  failed_when: '"Status code was 400" in cluster_creation_result.msg'
+  failed_when: ''Status code was 400' in (cluster_creation_result.msg | default(''))'
   when: not cluster_template_dry_run
 
 - name: Add hosts to ECS cluster
@@ -39,7 +39,7 @@
     method: POST
     body: "{{ lookup('template', 'cluster_template/ecs/hosts.j2', convert_data=False) }}"
   register: cluster_hosts_result
-  failed_when: '"Status code was 400" in cluster_hosts_result.msg'
+  failed_when: ''Status code was 400' in (cluster_hosts_result.msg | default(''))'
   when: not cluster_template_dry_run
 
 - name: Add services to ECS cluster
@@ -48,7 +48,7 @@
     method: POST
     body: "{{ lookup('template', 'cluster_template/ecs/services.j2', convert_data=False) }}"
   register: cluster_services_result
-  failed_when: '"Status code was 400" in cluster_services_result.msg'
+  failed_when: ''Status code was 400' in (cluster_services_result.msg | default(''))'
   when: not cluster_template_dry_run
 
 - name: Get CM config
