@@ -30,7 +30,7 @@
         method: POST
         body: "{{ lookup('template', 'cluster_template/main.j2', convert_data=False) }}"
       register: cluster_template_result
-      failed_when: '"Status code was 400" in cluster_template_result.msg'
+      failed_when: "'Status code was 400' in (cluster_template_result.msg | default(''))"
 
     - set_fact:
         first_run_failure: >

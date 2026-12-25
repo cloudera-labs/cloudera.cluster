@@ -54,5 +54,5 @@
     --form license=@{{ license_local_tmp_path }}
     {{ license_response.url }}
   register: response
-  failed_when: "'owner' not in response.stdout"
+  failed_when: "'owner' not in (response.stdout | default(''))"
   when: license_not_installed
