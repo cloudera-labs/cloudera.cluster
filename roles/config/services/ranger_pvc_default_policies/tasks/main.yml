@@ -23,4 +23,4 @@
   with_filetree: "{{ role_path }}/policies"
   failed_when:
     - __ranger_pol_response is failed
-    - "'Another policy already exists for this name' not in __ranger_pol_response.json.msgDesc"
+    - \"'Another policy already exists for this name' not in ((__ranger_pol_response.json | default({})).msgDesc | default(''))\"
